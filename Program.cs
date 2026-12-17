@@ -59,6 +59,26 @@ else
     Console.WriteLine($"Среднее: {average}");
 }
 
+try
+{
+    Console.Write("\nВведите индекс результата для просмотра: ");
+    int index = int.Parse(Console.ReadLine() ?? "");
+    int selectedScore = GetScoreAt(scores, index);
+    Console.WriteLine($"Значение по индексу {index}: {selectedScore}");
+}
+catch (FormatException)
+{
+    Console.WriteLine("Ошибка: введите целое число");
+}
+catch (OverflowException)
+{
+    Console.WriteLine("Ошибка: число вне диапазона int");
+}
+catch (ArgumentOutOfRangeException)
+{
+    Console.WriteLine("Недопустимый индекс");
+}
+
 void AddScore(List<int> scores, int score)
 {
     if (score < 0 || score > 100)
@@ -96,4 +116,14 @@ int SumScores(List<int> scores)
     }
 
     return total;
+}
+
+int GetScoreAt(List<int> scores, int index)
+{
+    if (index < 0 || index >= scores.Count)
+    {
+        throw new ArgumentOutOfRangeException(nameof(index), "Недопустимый индекс");
+    }
+
+    return scores[index];
 }
