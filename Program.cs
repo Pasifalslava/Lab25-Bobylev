@@ -1,24 +1,63 @@
 ﻿using System.Collections.Generic;
 
 int count = ReadCount();
-List<int> testScores = new List<int>();
+List<int> scores = new List<int>();
+int errors = 0;
 
-try
+while (scores.Count < count)
 {
-    AddScore(testScores, 0);
-    AddScore(testScores, 100);
-    AddScore(testScores, -1);
-}
-catch (ArgumentOutOfRangeException)
-{
-    Console.WriteLine("Ошибка: результат должен быть от 0 до 100");
-}
-finally
-{
-    Console.WriteLine("Попытка ввода завершена");
+    try
+    {
+        Console.Write($"Результат {scores.Count + 1}: ");
+        int score = int.Parse(Console.ReadLine() ?? "");
+        AddScore(scores, score);
+        Console.WriteLine("Результат сохранён");
+    }
+    catch (FormatException)
+    {
+        errors++;
+        Console.WriteLine("Ошибка: введите целое число");
+    }
+    catch (OverflowException)
+    {
+        errors++;
+        Console.WriteLine("Ошибка: число вне диапазона int");
+    }
+    catch (ArgumentOutOfRangeException)
+    {
+        errors++;
+        Console.WriteLine("Ошибка: результат должен быть от 0 до 100");
+    }
+    finally
+    {
+        Console.WriteLine("Попытка ввода завершена");
+    }
 }
 
-Console.WriteLine($"Запрошено: {count}, сохранено в тесте: {testScores.Count}");
+int sum = SumScores(scores);
+
+Console.WriteLine("\n>>> Итоги ввода <<<\n");
+Console.WriteLine($"Сохранено результатов: {scores.Count}");
+Console.WriteLine($"Ошибок ввода результатов: {errors}");
+Console.WriteLine("Результаты:");
+
+if (scores.Count == 0)
+{
+    Console.WriteLine("Список пуст");
+    Console.WriteLine("Сумма: 0");
+    Console.WriteLine("Среднее не вычисляется: список пуст");
+}
+else
+{
+    for (int i = 0; i < scores.Count; i++)
+    {
+        Console.WriteLine($"{i}: {scores[i]}");
+    }
+
+    double average = (double)sum / scores.Count;
+    Console.WriteLine($"Сумма: {sum}");
+    Console.WriteLine($"Среднее: {average}");
+}
 
 void AddScore(List<int> scores, int score)
 {
@@ -47,3 +86,14 @@ int ReadCount()
     }
 }
 
+int SumScores(List<int> scores)
+{
+    int total = 0;
+
+    foreach (int score in scores)
+    {
+        total += score;
+    }
+
+    return total;
+}
